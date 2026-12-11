@@ -1,0 +1,52 @@
+{
+  "name": "ticket-reservation-system-svc",
+  "version": "0.0.1",
+  "description": "Ticket Reservation System services for Lean Tech Technical Assessment",
+  "keywords": [
+    "technical",
+    "assessment",
+    "node",
+    "typescript",
+    "javascript"
+  ],
+  "homepage": "https://github.com/jorius/ltta-ticket-reservation-system#readme",
+  "bugs": {
+    "url": "https://github.com/jorius/ltta-ticket-reservation-system/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jorius/ltta-ticket-reservation-system.git"
+  },
+  "license": "MIT",
+  "author": "Jorius",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "db:contract:emit": "prisma contract emit",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.ts",
+    "dev": "node --watch app.ts",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@types/pg": "^8.23.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "moment": "^2.31.0",
+    "mongoose": "^9.13.3",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "prisma": "^7.10.1",
+    "typescript": "^7.0.2"
+  }
+}

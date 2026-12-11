@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Event {
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  date        DateTime @db.Timestamptz(3)
+  description String
+  id          String   @id @default(uuid()) @db.Uuid
+  location    String
+  name        String
+  tiers       Tier[]
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("events")
+}
+
+model Tier {
+  fixedCapacity Int
+  event    Event   @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  eventId  String  @map("event_id") @db.Uuid
+  id       String  @id @default(uuid()) @db.Uuid
+  name     String
+  orders   Order[]
+  price    Decimal @db.Decimal(10, 2)
+
+  @@map("tiers")
+  @@unique([eventId, name])
+}
+
+model Order {
+  id            String      @id @default(uuid()) @db.Uuid
+  reservationId String      @unique @map("reservation_id") @db.Uuid
+  tierId        String      @map("tier_id") @db.Uuid
+  tier          Tier        @relation(fields: [tierId], references: [id], onDelete: Restrict)
+  quantity      Int
+  unitPrice     Decimal     @map("unit_price") @db.Decimal(10, 2)
+  totalPrice    Decimal     @map("total_price") @db.Decimal(10, 2)
+  customerName  String      @map("customer_name")
+  customerEmail String      @map("customer_email")
+  status        OrderStatus @default(CONFIRMED)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([tierId])
+  @@map("orders")
+}
+
+enum OrderStatus {
+  CONFIRMED
+
+  @@map("order_status")
+}
